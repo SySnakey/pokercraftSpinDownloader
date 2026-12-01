@@ -220,9 +220,11 @@ async function startBatchDownload({ startDate, endDate, timezone, doSummary, doH
      const searchRes = await fetchWithDpop(searchUrl, 'GET', null, authorization);
      chrome.runtime.sendMessage({ type: "BATCH_PROGRESS", payload: { message: `Search decrypted successfully!` } });
      if (Array.isArray(searchRes)) games = searchRes;
+     else if (searchRes.vm && Array.isArray(searchRes.vm.sessions)) games = searchRes.vm.sessions;
      else if (searchRes.data && Array.isArray(searchRes.data)) games = searchRes.data;
      else if (searchRes.items && Array.isArray(searchRes.items)) games = searchRes.items;
      else if (searchRes.vm && Array.isArray(searchRes.vm)) games = searchRes.vm;
+     else if (Array.isArray(searchRes.sessions)) games = searchRes.sessions;
      
      if (games.length === 0) {
          chrome.runtime.sendMessage({ type: "BATCH_PROGRESS", payload: { message: `No games array found. Data preview: ${JSON.stringify(searchRes).substring(0,250)}` } });
@@ -235,6 +237,8 @@ async function startBatchDownload({ startDate, endDate, timezone, doSummary, doH
       chrome.runtime.sendMessage({ type: "BATCH_PROGRESS", payload: { message: `No games found in this period.` } });
       return;
   }
+
+  chrome.runtime.sendMessage({ type: "BATCH_PROGRESS", payload: { message: `Found ${games.length} games.` } });
 
   const MAX_HANDS = 19500;
   const MAX_GAMES = 490;
