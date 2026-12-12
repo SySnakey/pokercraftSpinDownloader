@@ -125,7 +125,7 @@ async function fetchWithDpop(url, method, body, authorization) {
              // PokerCraft embeds a static AES-CBC IV in the page bundle (class field `iv`).
              // Only the first 16 characters are used. A captured `.iv` from the page is often a
              // different value and decrypts to garbage that is not JSON.
-             let ivString = "tE2_uI8~oP0-aL5kS9jD3fG1hH6zX4wK";
+             let ivString = "r9_I4~oP7-aL2kS6jD8fG3hH0zX5wK1n";
              debugIv = ivString.substring(0, 16);
              // Java backend truncates the string to 16 bytes, then gets UTF-8 bytes
              const ivBytes = new TextEncoder().encode(ivString.substring(0, 16));
